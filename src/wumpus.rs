@@ -228,4 +228,53 @@ mod tests {
     //   one for `contains` (include the empty list),
     //   one for `all_distinct` (a list with a repeat and a list without),
     //   one for `exits` on a known room.
+    #[test]
+    fn contains_empty_list_is_false() {
+        assert!(!contains(&[], 3));
+    }
+
+    #[test]
+    fn contains_finds_target_at_end() {
+        assert!(contains(&[7, 12, 3], 3));
+    }
+
+    #[test]
+    fn contains_missing_target_is_false() {
+        assert!(!contains(&[7, 12, 3], 5));
+    }
+
+    #[test]
+    fn all_distinct_empty_list_is_true() {
+        assert!(all_distinct(&[]));
+    }
+
+    #[test]
+    fn all_distinct_one_item_is_true() {
+        assert!(all_distinct(&[9]));
+    }
+
+    #[test]
+    fn all_distinct_finds_repeat_in_middle() {
+        assert!(!all_distinct(&[4, 9, 4]));
+    }
+
+    #[test]
+    fn all_distinct_finds_repeat_at_end() {
+        assert!(!all_distinct(&[1, 2, 3, 4, 5, 1]));
+    }
+
+    #[test]
+    fn all_distinct_list_without_repeat_is_true() {
+        assert!(all_distinct(&[1, 2, 3, 4, 5]));
+    }
+
+    #[test]
+    fn room_1_exits_are_2_5_8() {
+        assert_eq!(exits(1), [2, 5, 8]);
+    }
+
+    #[test]
+    fn room_20_exits_are_13_16_19() {
+        assert_eq!(exits(20), [13, 16, 19]);
+    }
 }
